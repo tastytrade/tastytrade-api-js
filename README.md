@@ -46,15 +46,15 @@ import TastytradeClient from "@tastytrade/api"
 
 const tastytradeClient = new TastytradeClient({
   ...TastytradeClient.ProdConfig,
-  targetApiVersion: '20250813' // YYYYMMDD format
+  targetApiVersion: '20261012' // YYYYMMDD format
 })
 ```
 
-This will add an `Accept-Version` header to all API requests. If not specified, the latest API version will be used.
+This will add an `Accept-Version` header to all API requests. If not specified, order calls (`OrderService`) send `20261012` and all other calls use the latest API version.
 
-You can also override default headers via `axios`:
+You can also override default headers via `axios`. Order calls send their own `Accept-Version`, so this applies to every other call; use `targetApiVersion` to change the version for order calls:
 ```
-axios.defaults.headers.common['Accept-Version'] = '20250813';
+axios.defaults.headers.common['Accept-Version'] = '20261012';
 ```
 
 ### Market Data
