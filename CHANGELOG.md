@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+tastytrade removes order API version `20250813` on or after 2027-04-12 ([release notes](https://developer.tastytrade.com/docs/release-notes/)). After that, an order search with no start date returns a 400, and any `Accept-Version` from `20250813` to `20261011` returns a 406 on order endpoints. Upgrade before then.
+
+### Changed
+
+- `OrderService` calls send `Accept-Version: 20261012`. A `targetApiVersion` set on the client still takes precedence, so clear it or set it to `20261012` or later if it is older.
+- `getOrders` and `getCustomerOrders` add a `start-date` 30 days before `end-date`/`end-at` (or today) when the caller passes neither `start-date` nor `start-at`. Pass a `startDate` to search further back.
+- `getLiveOrders` and `getLiveOrdersForCustomer` read every page (200 orders per page) instead of only the first 100 orders.
+
 ## [7.0.0] - 2026-02-13
 
 **⚠️ BREAKING CHANGES - See [UPGRADING.md](UPGRADING.md) for migration guide**
