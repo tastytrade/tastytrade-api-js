@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.1.0] - 2026-12-16
+
 tastytrade removes order API version `20250813` on or after 2027-04-12 ([release notes](https://developer.tastytrade.com/docs/release-notes/)). After that, an order search with no start date returns a 400, and any `Accept-Version` from `20250813` to `20261011` returns a 406 on order endpoints. Upgrade before then.
 
 ### Changed
